@@ -49,6 +49,21 @@ The project features a premium, modern design aesthetic:
 
 ## Getting Started
 
+## Quick Start (Jalankan Langsung di Laptop)
+
+Untuk setup paling cepat di laptop lokal (manual test UI pribadi):
+
+```bash
+npm install
+npm run setup:local
+npm run dev
+```
+
+Buka `http://localhost:3000`.
+
+> Secara default, setup ini **tidak mewajibkan Supabase/Stripe/Resend**.
+> Kamu tetap bisa tes landing page dan UI umum. Integrasi backend bisa diaktifkan belakangan.
+
 ### Prerequisites
 
 - Node.js 18+
@@ -99,11 +114,14 @@ npm install
 
 ### 6. Configure Environment Variables
 
-Copy `.env.example` to `.env.local` and fill in all values:
+Copy `.env.example` to `.env.local`:
 
 ```bash
 cp .env.example .env.local
 ```
+
+Untuk tes manual di laptop, cukup `NEXT_PUBLIC_APP_URL`.
+Variabel lain bersifat opsional dan hanya dibutuhkan saat fitur terkait ingin diaktifkan.
 
 ### 7. Run Development Server
 
@@ -115,18 +133,18 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `NEXT_PUBLIC_APP_URL` | Your app URL (http://localhost:3000 for dev) |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key (for server actions) |
-| `STRIPE_SECRET_KEY` | Stripe secret key |
-| `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
-| `STRIPE_STARTER_PRICE_ID` | Price ID for Starter plan |
-| `STRIPE_PRO_PRICE_ID` | Price ID for Pro plan |
-| `OPENAI_API_KEY` | OpenAI API key for Whisper |
-| `RESEND_API_KEY` | Resend API key for emails |
+| Variable | Wajib? | Kegunaan |
+|----------|--------|----------|
+| `NEXT_PUBLIC_APP_URL` | Ya | URL aplikasi lokal/production |
+| `NEXT_PUBLIC_SUPABASE_URL` | Opsional | Auth + data dashboard via Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Opsional | Client key untuk Supabase |
+| `SUPABASE_SERVICE_ROLE_KEY` | Opsional | Server action/API yang butuh akses elevated Supabase |
+| `STRIPE_SECRET_KEY` | Opsional | Membuat checkout dan proses billing |
+| `STRIPE_WEBHOOK_SECRET` | Opsional | Verifikasi webhook Stripe |
+| `STRIPE_STARTER_PRICE_ID` | Opsional | Price ID paket Starter |
+| `STRIPE_PRO_PRICE_ID` | Opsional | Price ID paket Pro |
+| `OPENAI_API_KEY` | Opsional | Proses AI (Whisper/transcription) |
+| `RESEND_API_KEY` | Opsional | Kirim email otomatis |
 
 ## Social Platform Setup (Optional)
 
