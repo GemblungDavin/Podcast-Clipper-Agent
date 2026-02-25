@@ -18,7 +18,7 @@ export default function SignupPage() {
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [loading, setLoading] = useState(false);
-  const { supabase } = useSupabase();
+  const { supabase, isConfigured } = useSupabase();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { toast } = useToast();
@@ -26,6 +26,14 @@ export default function SignupPage() {
   const plan = searchParams.get("plan");
 
   const handleEmailSignup = async (e: React.FormEvent) => {
+    if (!isConfigured) {
+      toast({
+        title: "Supabase belum dikonfigurasi",
+        description: "Isi NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY untuk signup.",
+        variant: "destructive",
+      });
+      return;
+    }
     e.preventDefault();
     setLoading(true);
 
@@ -63,6 +71,14 @@ export default function SignupPage() {
   };
 
   const handleGithubSignup = async () => {
+    if (!isConfigured) {
+      toast({
+        title: "Supabase belum dikonfigurasi",
+        description: "Isi NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY untuk signup OAuth.",
+        variant: "destructive",
+      });
+      return;
+    }
     try {
       const redirectUrl = plan
         ? `${window.location.origin}/auth/callback?plan=${plan}`
@@ -101,6 +117,11 @@ export default function SignupPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
+          {!isConfigured && (
+            <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-300">
+              Mode lokal aktif: fitur login/signup dimatikan sampai variabel Supabase diisi.
+            </p>
+          )}
           <Button
             variant="outline"
             className="w-full"

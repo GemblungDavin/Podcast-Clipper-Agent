@@ -17,11 +17,19 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const { supabase } = useSupabase();
+  const { supabase, isConfigured } = useSupabase();
   const router = useRouter();
   const { toast } = useToast();
 
   const handleEmailLogin = async (e: React.FormEvent) => {
+    if (!isConfigured) {
+      toast({
+        title: "Supabase belum dikonfigurasi",
+        description: "Isi NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY untuk login.",
+        variant: "destructive",
+      });
+      return;
+    }
     e.preventDefault();
     setLoading(true);
 
@@ -46,6 +54,14 @@ export default function LoginPage() {
   };
 
   const handleGithubLogin = async () => {
+    if (!isConfigured) {
+      toast({
+        title: "Supabase belum dikonfigurasi",
+        description: "Isi NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY untuk login OAuth.",
+        variant: "destructive",
+      });
+      return;
+    }
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "github",
@@ -78,6 +94,11 @@ export default function LoginPage() {
           <CardDescription>Sign in to your account to continue</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
+          {!isConfigured && (
+            <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-300">
+              Mode lokal aktif: fitur login/signup dimatikan sampai variabel Supabase diisi.
+            </p>
+          )}
           <Button
             variant="outline"
             className="w-full"
